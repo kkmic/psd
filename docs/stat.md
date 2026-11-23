@@ -65,7 +65,20 @@ model) and 266,265 for the magnitude (11 % above hardware — the model
 over-costed streaming loads and VSQRT pipelining). The board numbers above are
 the authoritative ones.
 
-## 4. Notes
+## 4. Results (hardware DWT, SYSCLK = 144 MHz)
+
+RCC Config is M=8, N=288, P=2, Q=6 → 144 MHz, scale 2, 4 WS.
+
+| Function (N = 4096) | Best | Average | Time @ 144 MHz |
+|---|---:|---:|---:|
+| `arm_cfft_f32` forward + bit reversal | 518,274 | **518,722** | **3.602 ms** |
+| `arm_cfft_f32` forward, no bit reversal | 463,804 | **464,301** | 3.224 ms |
+| bit-reversal share (difference) | — | 54,421 | 0.377 ms |
+| `arm_cmplx_mag_f32` | 237,671 | **237,691** | **1.65 ms** |
+| both, one after the other (psd pipeline) | — | **756.413** | **5.252 ms** |
+
+
+## 5. Notes
 
 * **sqrtf wrapper dominates the magnitude**: from the earlier instruction-level
   analysis, 40 of 65 cycles per sample are the sqrt path and 26 of those are
@@ -78,7 +91,7 @@ the authoritative ones.
 * Raw DWT register readout via gdb (while an openocd server is attached):
   `DWT_CTRL = 0x40000001` (CYCCNTENA set), `DEMCR = 0x01000000` (TRCENA).
 
-## 5. Reproducing
+## 6. Reproducing
 
 Project: `arm/cfft_bench/` (self-contained; sources copied from STM32CubeF4).
 

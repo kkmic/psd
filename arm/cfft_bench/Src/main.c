@@ -177,8 +177,8 @@ int main(void)
 }
 
 /**
- * System clock -> 168 MHz from the 8 MHz HSE crystal:
- * PLLM=4, PLLN=168, PLLP=2, PLLQ=7.
+ * System clock -> 144 MHz from the 8 MHz HSE crystal:
+ * PLLM=8, PLLN=288, PLLP=2, PLLQ=6.
  */
 static void SystemClock_Config(void)
 {
@@ -188,27 +188,27 @@ static void SystemClock_Config(void)
     __HAL_RCC_PWR_CLK_ENABLE();
 
     /* 168 MHz requires regulator voltage scale 1 (scale 2 tops out at 144 MHz) */
-    __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+    __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE2);
 
     RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
     RCC_OscInitStruct.HSEState = RCC_HSE_ON;
     RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
     RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-    RCC_OscInitStruct.PLL.PLLM = 4;            /* 8 MHz / 4 = 2 MHz PLL input   */
-    RCC_OscInitStruct.PLL.PLLN = 168;          /* VCO = 336 MHz                  */
-    RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;/* SYSCLK = 168 MHz               */
-    RCC_OscInitStruct.PLL.PLLQ = 7;            /* PLL48CK = 48 MHz               */
+    RCC_OscInitStruct.PLL.PLLM = 8;            /* 8 MHz / 4 = 2 MHz PLL input   */
+    RCC_OscInitStruct.PLL.PLLN = 288;          /* VCO = 288 MHz                  */
+    RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;/* SYSCLK = 144 MHz               */
+    RCC_OscInitStruct.PLL.PLLQ = 6;            /* PLL48CK = 48 MHz               */
     if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
         Error_Handler();
 
     RCC_ClkInitStruct.ClockType = (RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK |
                                    RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2);
     RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
-    RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;   /* HCLK  = 168 MHz */
-    RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;    /* PCLK1 =  42 MHz (max) */
-    RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;    /* PCLK2 =  84 MHz (max) */
-    /* 168 MHz at 2.7..3.6 V needs 5 flash wait states */
-    if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK)
+    RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;   /* HCLK  = 144 MHz */
+    RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;    /* PCLK1 =  36 MHz (42 is max) */
+    RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;    /* PCLK2 =  72 MHz (84 is max) */
+    /* 144 MHz at 2.7..3.6 V needs 4 flash wait states */
+    if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4) != HAL_OK)
         Error_Handler();
 
     if (HAL_GetREVID() >= 0x1001)
