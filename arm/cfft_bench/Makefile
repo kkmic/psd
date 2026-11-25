@@ -68,20 +68,20 @@ flash: $(HW_ELF)
 	       -c "reset halt" \
 	       -c "program $(HW_ELF) verify" \
 	       -c "reset run" \
-	       -c "sleep 60000" \
+	       -c "sleep 15000" \
 	       -c "shutdown"
 
-# start openocd as the debug server (gdb on 3333, telnet on 4444)
-server:
-	$(OCD)
+# # start openocd as the debug server (gdb on 3333, telnet on 4444)
+# server:
+# 	$(OCD)
 
-# read the DWT registers via gdb while an openocd server (`make server`) is running
-dwt:
-	$(GDB) -batch -ex "target remote :3333" \
-	       -ex 'printf "DWT_CTRL  = 0x%08x\n", *(unsigned int*)0xE0001000' \
-	       -ex 'printf "DWT_CYCCNT = %u cycles\n", *(unsigned int*)0xE0001004' \
-	       -ex 'printf "DEMCR     = 0x%08x\n", *(unsigned int*)0xE000EDFC' \
-	       -ex "detach"
+# # read the DWT registers via gdb while an openocd server (`make server`) is running
+# dwt:
+# 	$(GDB) -batch -ex "target remote :3333" \
+# 	       -ex 'printf "DWT_CTRL  = 0x%08x\n", *(unsigned int*)0xE0001000' \
+# 	       -ex 'printf "DWT_CYCCNT = %u cycles\n", *(unsigned int*)0xE0001004' \
+# 	       -ex 'printf "DEMCR     = 0x%08x\n", *(unsigned int*)0xE000EDFC' \
+# 	       -ex "detach"
 
 clean:
 	rm -f $(BUILD)/*.elf $(BUILD)/*.map $(BUILD)/*.disasm

@@ -46,20 +46,19 @@ static void sh_exit(void)
 
 static void print_line(const char *label, uint32_t v)
 {
-    char buf[64];
+    static char buf[256];
     int i = 0, j;
-    while (label[i] && i < 40) { buf[i] = label[i]; i++; }
+    while (label[i] && i < 220) { buf[i] = label[i]; i++; }
     buf[i++] = '=';
     /* decimal itoa */
-    char tmp[12];
+    char tmp[32];
     int n = 0;
     if (v == 0) tmp[n++] = '0';
-    while (v > 0) { tmp[n++] = '0' + (v % 10); v /= 10; }
+    while (v > 0 && n < 32) { tmp[n++] = '0' + (v % 10); v /= 10; }
     for (j = n - 1; j >= 0; j--) buf[i++] = tmp[j];
     buf[i++] = '\n';
     buf[i] = 0;
     sh_write0(buf);
-    (void)buf;
 }
 
 static void Error_Handler(void)
@@ -71,8 +70,8 @@ static void Error_Handler(void)
 
 /* ---- benchmark state ---- */
 static arm_cfft_instance_f32 S;
-static float32_t fft_buf[2 * FFT_LEN];   /* 32 KB, in-place FFT */
-static float32_t mag_buf[FFT_LEN];       /* 16 KB */
+/* __attribute__((section(".ccmram"))) */ static float32_t fft_buf[2 * FFT_LEN];   /* 32 KB, in-place FFT */
+/* __attribute__((section(".ccmram"))) */ static float32_t mag_buf[FFT_LEN];       /* 16 KB */
 
 static uint32_t best, worst, sum;
 static uint32_t t0, t1;
@@ -103,7 +102,7 @@ int main(void)
     DWT->CYCCNT = 0;
     DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
 
-    sh_write0("\n--- CMSIS-DSP benchmark, fftLen=4096, SYSCLK=168 MHz ---\n");
+    sh_write0("\n--- CMSIS-DSP benchmark, fftLen=4096, SYSCLK=144 MHz ---\n");
     print_line("SystemCoreClock", SystemCoreClock);
     print_line("DWT_CTRL.NOCYCCNT", (DWT->CTRL & DWT_CTRL_NOCYCCNT_Msk) != 0); print_line("DWT->CYCCNT alive", DWT->CYCCNT);
 
