@@ -85,9 +85,40 @@ $$\text{COUNTS\_TO\_AMPS} = \frac{V_{\text{REF}}}{4095 \times K_{\text{div}} \ti
 
 ---
 
-## 5. Complete STM32 HAL & CMSIS-DSP Firmware
+## 5. Physics & Math Behind RMS ($I_{\text{RMS}}$) and FFT Scaling
 
-### 5.1 System Clock (`144 MHz`), `TIM2` (`8,192 Hz`), and `ADC1` + `DMA2_Stream0` Setup
+### 5.1 Why the Formula Has Those Three Operations (R - M - S)
+The Root-Mean-Square ($I_{\text{RMS}}$) formula comes directly from **Joule's heating law**—finding the exact **constant DC current** that dissipates the same average heat (power) in a resistor $R$ as a time-varying AC current $i(t)$:
+
+1. **Square ($i^2(t)$) — Instantaneous Heating Power:**
+   At any instant $t$, the power dissipated as heat in a resistor $R$ is:
+   $$p(t) = i^2(t) \cdot R$$
+   Squaring $i(t)$ ensures that both the positive half-cycle ($+I_{\text{peak}}$) and negative half-cycle ($-I_{\text{peak}}$) contribute **positive** heating power (whereas averaging $i(t)$ directly over a symmetric cycle cancels to `0 A`).
+
+2. **Mean ($\frac{1}{T} \int_0^T \dots dt$) — Average Power Over One Full Cycle:**
+   Integrating instantaneous power over one complete period $T$ (for 50 Hz, $T = 20\text{ ms}$) and dividing by $T$ yields average power:
+   $$P_{\text{avg}} = \frac{1}{T} \int_0^T p(t)\,dt = R \cdot \left( \frac{1}{T} \int_0^T i^2(t)\,dt \right)$$
+
+3. **Root ($\sqrt{\dots}$) — Converting Back to Equivalent DC Current:**
+   Equating $P_{\text{avg}}$ to the power produced by a steady DC current $I_{\text{DC}} = I_{\text{RMS}}$ ($I_{\text{RMS}}^2 \cdot R$) and cancelling $R$ gives:
+   $$I_{\text{RMS}} = \sqrt{\frac{1}{T} \int_0^T i^2(t)\,dt}$$
+
+In discrete firmware, `arm_rms_f32()` computes the exact discrete equivalent over $N = 4096$ samples for **any** waveform shape (pure sine or distorted non-linear load):
+$$I_{\text{RMS}} = \sqrt{\frac{1}{N} \sum_{n=0}^{N-1} i[n]^2}$$
+
+### 5.2 Sinusoidal Peak-to-RMS Conversion (`0.70710678f`) & Standard AC Ratings
+For a pure sinusoidal current $i(t) = I_{\text{peak}} \sin(\omega t)$, substituting $\sin^2(\omega t) = \frac{1 - \cos(2\omega t)}{2}$ into the integral evaluates to:
+$$I_{\text{RMS}} = I_{\text{peak}} \sqrt{\frac{1}{2}} = \frac{I_{\text{peak}}}{\sqrt{2}} \approx \mathbf{0.70710678 \times I_{\text{peak}}}$$
+
+* **Standard AC Ratings Are Always RMS:** A device rated at **1.00 A AC** draws **1.00 A RMS**, peaking at **$\pm 1.414\text{ A}$**. Similarly, **220 V / 230 V AC** mains ratings are **RMS voltages**, peaking at **$\pm 311.1\text{ V}$** (`220 V`) or **$\pm 325.3\text{ V}$** (`230 V`).
+* **Maximum Pure Sine Current on ACS712-05B:** Because the sensor clips past $\pm 5.0\text{ A}$ instantaneous peak, the maximum undistorted pure sine current is $5.0 / \sqrt{2} \approx \mathbf{3.53\text{ A}_{\text{RMS}}}$.
+* **Fundamental vs. Total RMS in Firmware:** `i_50hz_rms = mag_buf[25] * 0.70710678f` isolates the **50 Hz fundamental sine wave**, whereas `i_rms_total` from `arm_rms_f32()` captures **50 Hz plus all higher harmonics**.
+
+---
+
+## 6. Complete STM32 HAL & CMSIS-DSP Firmware
+
+### 6.1 System Clock (`144 MHz`), `TIM2` (`8,192 Hz`), and `ADC1` + `DMA2_Stream0` Setup
 
 ```c
 #include "stm32f4xx_hal.h"
@@ -224,7 +255,7 @@ void MX_ADC1_DMA_Init(void) {
 
 ---
 
-### 5.2 CMSIS-DSP Real FFT (`arm_rfft_fast_f32`) & Current Scaling Pipeline
+### 6.2 CMSIS-DSP Real FFT (`arm_rfft_fast_f32`) & Current Scaling Pipeline
 
 ```c
 #include "arm_math.h"
@@ -298,7 +329,7 @@ void Process_ACS712_FFT(const uint16_t *raw_adc) {
 
 ---
 
-### 5.3 Double-Buffered Circular DMA Interrupt Callbacks & `main()` Loop
+### 6.3 Double-Buffered Circular DMA Interrupt Callbacks & `main()` Loop
 
 ```c
 /* 16 KB circular ping-pong DMA destination buffer (two 4,096-sample halves) */
