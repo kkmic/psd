@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #111827; }
+      .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #4b5563; }
+      .block-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #1e3a8a; }
+      .block-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #475569; }
+      .pin-label { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .pin-num { font-family: 'Consolas', 'Courier New', monospace; font-size: 12px; fill: #64748b; }
+      .comp-name { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .comp-val { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #334155; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .wire { stroke: #1e293b; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-pwr { stroke: #dc2626; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-bus-a { stroke: #0284c7; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-bus-b { stroke: #059669; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .comp-stroke { stroke: #0f172a; stroke-width: 2; fill: #ffffff; stroke-linecap: round; stroke-linejoin: round; }
+      .ic-box { fill: #f8fafc; stroke: #1e3a8a; stroke-width: 2.5; rx: 8; }
+      .mcu-box { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.5; rx: 8; }
+      .bus-box { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; stroke-dasharray: 6,4; rx: 8; }
+      .junction { fill: #0f172a; }
+      .junction-pwr { fill: #dc2626; }
+      .junction-a { fill: #0284c7; }
+      .junction-b { fill: #059669; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1120" height="640"/>
+
+  <!-- Header -->
+  <text class="title" x="30" y="36">STM32F407G-DISC1 ↔ MAX3485 / SP3485 ↔ RS-485 Bus Schematic</text>
+  <text class="subtitle" x="30" y="56">3.0 V Logic Interface with Hardware USART2_DE (PA1), Fail-Safe Idle Biasing, 120 Ω Termination &amp; SM712 Surge Protection</text>
+
+  <!-- ==================== MCU BLOCK (LEFT) ==================== -->
+  <rect class="mcu-box" x="35" y="120" width="235" height="390"/>
+  <text class="block-title" x="152" y="150" text-anchor="middle">STM32F407G-DISC1</text>
+  <text class="block-sub" x="152" y="168" text-anchor="middle">VDD = VREF = 3.0 V</text>
+  <line x1="35" y1="180" x2="270" y2="180" stroke="#bfdbfe" stroke-width="1.5"/>
+
+  <!-- MCU Pins -->
+  <text class="pin-label" x="258" y="215" text-anchor="end">3V (VDD)</text>
+  <text class="pin-num" x="175" y="215" text-anchor="end">Power Out</text>
+
+  <text class="pin-label" x="258" y="275" text-anchor="end">PA3 (USART2_RX)</text>
+  <text class="pin-num" x="125" y="275" text-anchor="end">AF7</text>
+
+  <text class="pin-label" x="258" y="335" text-anchor="end">PA1 (USART2_DE)</text>
+  <text class="pin-num" x="125" y="335" text-anchor="end">AF7 / RTS</text>
+
+  <text class="pin-label" x="258" y="405" text-anchor="end">PA2 (USART2_TX)</text>
+  <text class="pin-num" x="125" y="405" text-anchor="end">AF7</text>
+
+  <text class="pin-label" x="258" y="475" text-anchor="end">GND</text>
+  <text class="pin-num" x="175" y="475" text-anchor="end">Common</text>
+
+  <!-- ==================== MAX3485 IC BLOCK (CENTER) ==================== -->
+  <rect class="ic-box" x="455" y="185" width="210" height="270"/>
+  <text class="block-title" x="560" y="213" text-anchor="middle">MAX3485 / SP3485</text>
+  <text class="block-sub" x="560" y="230" text-anchor="middle">3.3 V RS-485 Transceiver</text>
+  <line x1="455" y1="240" x2="665" y2="240" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left Pins of MAX3485 -->
+  <text class="pin-num" x="447" y="270" text-anchor="end">1</text>
+  <text class="pin-label" x="467" y="275">RO</text>
+
+  <text class="pin-num" x="447" y="315" text-anchor="end">2</text>
+  <text class="pin-label" x="467" y="320">/RE</text>
+  <line x1="467" y1="306" x2="490" y2="306" stroke="#0f172a" stroke-width="1.5"/>
+
+  <text class="pin-num" x="447" y="355" text-anchor="end">3</text>
+  <text class="pin-label" x="467" y="360">DE</text>
+
+  <text class="pin-num" x="447" y="400" text-anchor="end">4</text>
+  <text class="pin-label" x="467" y="405">DI</text>
+
+  <!-- Right Pins of MAX3485 -->
+  <text class="pin-num" x="673" y="270">8</text>
+  <text class="pin-label" x="653" y="275" text-anchor="end">VCC</text>
+
+  <text class="pin-num" x="673" y="315">7</text>
+  <text class="pin-label" x="653" y="320" text-anchor="end">B (-)</text>
+
+  <text class="pin-num" x="673" y="375">6</text>
+  <text class="pin-label" x="653" y="380" text-anchor="end">A (+)</text>
+
+  <text class="pin-num" x="673" y="425">5</text>
+  <text class="pin-label" x="653" y="430" text-anchor="end">GND</text>
+
+  <!-- ==================== WIRING: MCU <-> MAX3485 ==================== -->
+  <!-- 3V Rail from MCU to MAX3485 VCC & Decoupling -->
+  <polyline class="wire-pwr" points="270,210 385,210 385,125 710,125 710,270 665,270"/>
+  <circle class="junction-pwr" cx="385" cy="125" r="4"/>
+  <circle class="junction-pwr" cx="710" cy="270" r="4"/>
+  <text class="comp-name" x="545" y="116" fill="#dc2626" text-anchor="middle">+3.0 V (VDD Rail)</text>
+
+  <!-- Decoupling Capacitors C1 (100nF) and C2 (10uF) -->
+  <!-- C1: 100nF at x=735 -->
+  <line class="wire-pwr" x1="710" y1="270" x2="735" y2="270"/>
+  <line class="wire-pwr" x1="735" y1="270" x2="735" y2="335"/>
+  <line class="comp-stroke" x1="723" y1="335" x2="747" y2="335"/>
+  <line class="comp-stroke" x1="723" y1="343" x2="747" y2="343"/>
+  <line class="wire-gnd" x1="735" y1="343" x2="735" y2="425"/>
+  <text class="comp-name" x="752" y="335">C1</text>
+  <text class="comp-val" x="752" y="349">100 nF</text>
+
+  <!-- C2: 10uF at x=795 -->
+  <line class="wire-pwr" x1="735" y1="270" x2="795" y2="270"/>
+  <circle class="junction-pwr" cx="735" cy="270" r="3.5"/>
+  <line class="wire-pwr" x1="795" y1="270" x2="795" y2="335"/>
+  <line class="comp-stroke" x1="783" y1="335" x2="807" y2="335"/>
+  <path d="M 783,345 Q 795,339 807,345" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <line class="wire-gnd" x1="795" y1="343" x2="795" y2="425"/>
+  <text class="comp-name" x="812" y="335">C2</text>
+  <text class="comp-val" x="812" y="349">10 µF</text>
+
+  <!-- Pin 1 (RO) <-> PA3 with 100R damping resistor -->
+  <line class="wire" x1="270" y1="270" x2="325" y2="270"/>
+  <rect class="comp-stroke" x="325" y="262" width="46" height="16"/>
+  <line class="wire" x1="371" y1="270" x2="455" y2="270"/>
+  <text class="comp-name" x="348" y="255" text-anchor="middle">R1: 100 Ω</text>
+  <text class="note-text" x="348" y="291" text-anchor="middle">(Damping)</text>
+
+  <!-- Pin 2 (/RE) & Pin 3 (DE) <-> PA1 -->
+  <line class="wire" x1="270" y1="330" x2="415" y2="330"/>
+  <circle class="junction" cx="415" cy="330" r="4"/>
+  <polyline class="wire" points="415,330 415,315 455,315"/>
+  <polyline class="wire" points="415,330 415,355 455,355"/>
+  <text class="note-text" x="340" y="322" text-anchor="middle">Hardware DE</text>
+
+  <!-- Pin 4 (DI) <-> PA2 -->
+  <line class="wire" x1="270" y1="400" x2="455" y2="400"/>
+
+  <!-- GND Bus -->
+  <line class="wire-gnd" x1="270" y1="470" x2="795" y2="470"/>
+  <polyline class="wire-gnd" points="665,425 795,425 795,470"/>
+  <circle class="junction" cx="735" cy="425" r="3.5"/>
+  <circle class="junction" cx="795" cy="425" r="3.5"/>
+
+  <!-- GND Symbol at bottom -->
+  <line class="wire-gnd" x1="560" y1="470" x2="560" y2="495"/>
+  <circle class="junction" cx="560" cy="470" r="4"/>
+  <line class="wire-gnd" x1="544" y1="495" x2="576" y2="495"/>
+  <line class="wire-gnd" x1="549" y1="502" x2="571" y2="502"/>
+  <line class="wire-gnd" x1="554" y1="509" x2="566" y2="509"/>
+  <text class="comp-name" x="560" y="525" text-anchor="middle">GND</text>
+
+  <!-- ==================== RS-485 BUS & PROTECTION (RIGHT) ==================== -->
+  <rect class="bus-box" x="850" y="135" width="240" height="400"/>
+  <text class="block-title" x="970" y="160" text-anchor="middle" fill="#15803d">RS-485 Twisted Pair</text>
+  <text class="block-sub" x="970" y="177" text-anchor="middle">Bias, Termination &amp; Surge</text>
+
+  <!-- Line B (Pin 7) -->
+  <line class="wire-bus-b" x1="665" y1="315" x2="885" y2="315"/>
+  <circle class="junction-b" cx="885" cy="315" r="4"/>
+
+  <!-- Line A (Pin 6) -->
+  <line class="wire-bus-a" x1="665" y1="375" x2="885" y2="375"/>
+  <circle class="junction-a" cx="885" cy="375" r="4"/>
+
+  <!-- Fail-safe Pull-up R2 (680R) from +3.0V to Line A -->
+  <polyline class="wire-pwr" points="710,125 915,125 915,205"/>
+  <text class="comp-name" x="915" y="116" fill="#dc2626" text-anchor="middle">+3.0 V</text>
+  <rect class="comp-stroke" x="907" y="205" width="16" height="44"/>
+  <text class="comp-name" x="928" y="224">R2: 680 Ω</text>
+  <text class="note-text" x="928" y="238">(Fail-safe PU)</text>
+  <!-- Jumper over Line B to connect R2 to Line A -->
+  <line class="wire-pwr" x1="915" y1="249" x2="915" y2="308"/>
+  <path d="M 915,308 A 7,7 0 0,1 915,322" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <line class="wire-pwr" x1="915" y1="322" x2="915" y2="375"/>
+  <circle class="junction-a" cx="915" cy="375" r="4"/>
+
+  <!-- 120R Termination Resistor across A and B at x=885 -->
+  <line class="wire" x1="885" y1="315" x2="885" y2="325"/>
+  <rect class="comp-stroke" x="877" y="325" width="16" height="40"/>
+  <line class="wire" x1="885" y1="365" x2="885" y2="375"/>
+  <text class="comp-name" x="872" y="343" text-anchor="end">R4</text>
+  <text class="comp-val" x="872" y="356" text-anchor="end">120 Ω</text>
+
+  <!-- Fail-safe Pull-down R3 (680R) from Line B to GND -->
+  <!-- Jumper over Line A from Line B at x=940 -->
+  <circle class="junction-b" cx="940" cy="315" r="4"/>
+  <line class="wire-gnd" x1="940" y1="315" x2="940" y2="368"/>
+  <path d="M 940,368 A 7,7 0 0,1 940,382" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <line class="wire-gnd" x1="940" y1="382" x2="940" y2="415"/>
+  <rect class="comp-stroke" x="932" y="415" width="16" height="44"/>
+  <text class="comp-name" x="953" y="434">R3: 680 Ω</text>
+  <text class="note-text" x="953" y="448">(Fail-safe PD)</text>
+  <line class="wire-gnd" x1="940" y1="459" x2="940" y2="485"/>
+  <line class="wire-gnd" x1="928" y1="485" x2="952" y2="485"/>
+  <line class="wire-gnd" x1="932" y1="491" x2="948" y2="491"/>
+  <line class="wire-gnd" x1="936" y1="497" x2="944" y2="497"/>
+
+  <!-- Series 10R PTC / Current Limiting Resistors on B and A -->
+  <line class="wire-bus-b" x1="885" y1="315" x2="975" y2="315"/>
+  <rect class="comp-stroke" x="975" y="307" width="38" height="16"/>
+  <text class="comp-name" x="994" y="301" text-anchor="middle">R5: 10 Ω</text>
+  <line class="wire-bus-b" x1="1013" y1="315" x2="1075" y2="315"/>
+
+  <line class="wire-bus-a" x1="885" y1="375" x2="975" y2="375"/>
+  <rect class="comp-stroke" x="975" y="367" width="38" height="16"/>
+  <text class="comp-name" x="994" y="397" text-anchor="middle">R6: 10 Ω</text>
+  <line class="wire-bus-a" x1="1013" y1="375" x2="1075" y2="375"/>
+
+  <!-- SM712 TVS Diode Array at x=1042 -->
+  <circle class="junction-b" cx="1042" cy="315" r="4"/>
+  <circle class="junction-a" cx="1042" cy="375" r="4"/>
+  <rect class="comp-stroke" x="1030" y="415" width="24" height="44" rx="3"/>
+  <line class="wire-bus-b" x1="1042" y1="315" x2="1042" y2="415"/>
+  <line class="wire-bus-a" x1="1042" y1="375" x2="1042" y2="415"/>
+  <text class="comp-name" x="1058" y="434">D1</text>
+  <text class="comp-val" x="1058" y="448">SM712</text>
+  <text class="note-text" x="1058" y="461">TVS</text>
+  <line class="wire-gnd" x1="1042" y1="459" x2="1042" y2="485"/>
+  <line class="wire-gnd" x1="1030" y1="485" x2="1054" y2="485"/>
+  <line class="wire-gnd" x1="1034" y1="491" x2="1050" y2="491"/>
+  <line class="wire-gnd" x1="1038" y1="497" x2="1046" y2="497"/>
+
+  <!-- Output Terminals A and B -->
+  <circle cx="1075" cy="315" r="5" fill="#ffffff" stroke="#059669" stroke-width="2.5"/>
+  <text class="pin-label" x="1075" y="298" text-anchor="middle" fill="#059669">B (-)</text>
+
+  <circle cx="1075" cy="375" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+  <text class="pin-label" x="1075" y="402" text-anchor="middle" fill="#0284c7">A (+)</text>
+
+  <!-- ==================== FOOTER NOTES ==================== -->
+  <rect x="35" y="552" width="1055" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="comp-name" x="50" y="573">Assembly &amp; Bus Rules:</text>
+  <text class="note-text" x="50" y="591">1. Termination (R4 = 120 Ω): Populate ONLY at the two physical ends of the RS-485 bus. Remove R4 on intermediate drop nodes.</text>
+  <text class="note-text" x="50" y="608">2. Fail-Safe Biasing (R2, R3 = 680 Ω): Populate at ONE master/end node to hold V_AB ≈ +243 mV idle (&gt; +200 mV receiver threshold). Place C1 (100 nF) within 3 mm of MAX3485 Pin 8.</text>
+</svg>
