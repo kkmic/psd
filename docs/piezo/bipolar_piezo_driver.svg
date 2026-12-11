@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: bold; fill: #1a202c; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #4a5568; }
+      .sec-title { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; fill: #2b6cb0; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #1a202c; }
+      .sublabel { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #4a5568; }
+      .pin-label { font-family: monospace; font-size: 12px; font-weight: bold; fill: #2d3748; }
+      .rail-pos { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #c53030; }
+      .rail-neg { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #2b6cb0; }
+      .rail-gnd { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #2f855a; }
+      .wire { stroke: #1a202c; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-pos { stroke: #c53030; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-neg { stroke: #2b6cb0; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { stroke: #2f855a; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .comp { stroke: #1a202c; stroke-width: 2; fill: #ffffff; stroke-linejoin: round; }
+      .box { stroke: #cbd5e0; stroke-width: 1.5; fill: #f7fafc; rx: 8; }
+      .opamp { stroke: #1a202c; stroke-width: 2.2; fill: #edf2f7; stroke-linejoin: round; }
+      .dot { fill: #1a202c; }
+      .dot-pos { fill: #c53030; }
+      .dot-neg { fill: #2b6cb0; }
+      .dot-gnd { fill: #2f855a; }
+    </style>
+
+    <!-- Standard Ground Symbol -->
+    <g id="gnd-symbol">
+      <line x1="0" y1="0" x2="0" y2="12" class="wire-gnd"/>
+      <line x1="-12" y1="12" x2="12" y2="12" class="wire-gnd"/>
+      <line x1="-8" y1="17" x2="8" y2="17" class="wire-gnd"/>
+      <line x1="-4" y1="22" x2="4" y2="22" class="wire-gnd"/>
+      <text x="0" y="34" text-anchor="middle" class="rail-gnd">GND (0V)</text>
+    </g>
+
+    <!-- Horizontal Resistor (length 50, centered at 25,0) -->
+    <g id="res-h">
+      <polyline points="0,0 7,0 11,-6 17,6 23,-6 29,6 35,-6 41,6 44,0 50,0" class="wire"/>
+    </g>
+
+    <!-- Vertical Resistor (length 50, centered at 0,25) -->
+    <g id="res-v">
+      <polyline points="0,0 0,7 -6,11 6,17 -6,23 6,29 -6,35 6,41 0,44 0,50" class="wire"/>
+    </g>
+
+    <!-- Vertical Capacitor (length 36) -->
+    <g id="cap-v">
+      <line x1="0" y1="0" x2="0" y2="14" class="wire"/>
+      <line x1="-11" y1="14" x2="11" y2="14" class="wire"/>
+      <line x1="-11" y1="22" x2="11" y2="22" class="wire"/>
+      <line x1="0" y1="22" x2="0" y2="36" class="wire"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="680" class="bg"/>
+
+  <!-- Header -->
+  <text x="30" y="36" class="title">Bipolar Piezo Buzzer Driver Schematic (9 Vpp Output from 3.3V STM32 DAC)</text>
+  <text x="30" y="56" class="subtitle">Level-shifting &amp; amplifying op-amp stage powered by ±5V rails (using an isolated 5V-to-5V DC-DC converter for -5V generation)</text>
+
+  <!-- ================= SECTION 1: ISOLATED DC-DC & DECOUPLING ================= -->
+  <rect x="30" y="75" width="460" height="230" class="box"/>
+  <text x="45" y="98" class="sec-title">1. Negative Rail Generation &amp; Supply Decoupling</text>
+
+  <!-- Isolated DC-DC Block -->
+  <rect x="50" y="120" width="145" height="95" rx="6" class="comp"/>
+  <text x="122" y="142" text-anchor="middle" class="label">ISOLATED DC-DC</text>
+  <text x="122" y="158" text-anchor="middle" class="sublabel">5V → 5V (e.g. B0505S)</text>
+  <text x="186" y="150" text-anchor="end" class="pin-label">+Vout</text>
+  <text x="186" y="195" text-anchor="end" class="pin-label">-Vout</text>
+
+  <!-- +Vout wired to System GND -->
+  <polyline points="195,146 245,146 245,165" class="wire-gnd"/>
+  <use href="#gnd-symbol" x="245" y="165"/>
+
+  <!-- -Vout wired to -5V Rail -->
+  <line x1="195" y1="191" x2="360" y2="191" class="wire-neg"/>
+  <text x="275" y="183" text-anchor="middle" class="rail-neg">-5V Rail</text>
+
+  <!-- -5V Decoupling Caps -->
+  <circle cx="315" cy="191" r="3.5" class="dot-neg"/>
+  <use href="#cap-v" x="315" y="191"/>
+  <text x="300" y="213" text-anchor="end" class="sublabel">C1: 10µF</text>
+  <use href="#gnd-symbol" x="315" y="227"/>
+
+  <circle cx="360" cy="191" r="3.5" class="dot-neg"/>
+  <use href="#cap-v" x="360" y="191"/>
+  <text x="374" y="213" text-anchor="start" class="sublabel">C2: 100nF</text>
+  <use href="#gnd-symbol" x="360" y="227"/>
+
+  <!-- +5V Rail & Decoupling -->
+  <line x1="50" y1="265" x2="195" y2="265" class="wire-pos"/>
+  <text x="50" y="257" class="rail-pos">+5V System Rail</text>
+
+  <circle cx="135" cy="265" r="3.5" class="dot-pos"/>
+  <use href="#cap-v" x="135" y="265"/>
+  <text x="120" y="287" text-anchor="end" class="sublabel">C3: 10µF</text>
+  <use href="#gnd-symbol" x="135" y="301" transform="scale(0.85) translate(24,52)"/>
+
+  <circle cx="195" cy="265" r="3.5" class="dot-pos"/>
+  <use href="#cap-v" x="195" y="265"/>
+  <text x="208" y="287" text-anchor="start" class="sublabel">C4: 100nF</text>
+  <use href="#gnd-symbol" x="195" y="301" transform="scale(0.85) translate(34,52)"/>
+
+  <!-- ================= SECTION 2: MAIN AMPLIFIER & PIEZO ================= -->
+  <rect x="30" y="325" width="1060" height="330" class="box"/>
+  <text x="45" y="348" class="sec-title">2. Level-Shifting Non-Inverting Amplifier &amp; Piezo Output Stage</text>
+
+  <!-- STM32 PA4 Input Block -->
+  <rect x="55" y="405" width="145" height="65" rx="6" class="comp"/>
+  <text x="127" y="428" text-anchor="middle" class="label">STM32U585</text>
+  <text x="127" y="445" text-anchor="middle" class="pin-label">PA4 (DAC1_OUT1)</text>
+  <text x="127" y="460" text-anchor="middle" class="sublabel">0V to 3.3V (1.65V mid)</text>
+
+  <!-- Wire from PA4 to Op-Amp Non-Inverting (+) -->
+  <line x1="200" y1="437" x2="460" y2="437" class="wire"/>
+  <text x="330" y="429" text-anchor="middle" class="sublabel">V_DAC (0–3.3V sine)</text>
+
+  <!-- Op-Amp Triangle U1 -->
+  <polygon points="460,410 460,510 555,460" class="opamp"/>
+  <text x="472" y="442" class="label">+</text>
+  <text x="472" y="487" class="label">−</text>
+  <text x="502" y="465" text-anchor="middle" class="label">U1</text>
+  <text x="507" y="528" text-anchor="middle" class="sublabel">Rail-to-Rail Op-Amp</text>
+  <text x="507" y="542" text-anchor="middle" class="sublabel">(e.g. OPA2171 / TLV9102)</text>
+
+  <!-- Op-Amp Supply Pins -->
+  <!-- V+ -->
+  <line x1="505" y1="382" x2="505" y2="434" class="wire-pos"/>
+  <text x="505" y="375" text-anchor="middle" class="rail-pos">+5V (V+)</text>
+  <!-- V- -->
+  <line x1="505" y1="486" x2="505" y2="572" class="wire-neg"/>
+  <text x="505" y="588" text-anchor="middle" class="rail-neg">-5V (V-)</text>
+
+  <!-- Summing / Level-Shift Network at Inverting Input (-) -->
+  <line x1="360" y1="482" x2="460" y2="482" class="wire"/>
+  <circle cx="360" cy="482" r="3.5" class="dot"/>
+
+  <!-- R2 to +3.3V (VDDA) -->
+  <line x1="250" y1="482" x2="275" y2="482" class="wire"/>
+  <use href="#res-h" x="275" y="482"/>
+  <line x1="325" y1="482" x2="360" y2="482" class="wire"/>
+  <text x="300" y="470" text-anchor="middle" class="label">R2: 10kΩ</text>
+  <circle cx="250" cy="482" r="3.5" class="dot-pos"/>
+  <text x="242" y="486" text-anchor="end" class="rail-pos">+3.3V (VDDA)</text>
+
+  <!-- R1 to GND -->
+  <line x1="360" y1="482" x2="360" y2="505" class="wire"/>
+  <use href="#res-v" x="360" y="505"/>
+  <text x="346" y="534" text-anchor="end" class="label">R1: 10kΩ</text>
+  <use href="#gnd-symbol" x="360" y="555"/>
+
+  <!-- Feedback Loop (Rf: 27kΩ) -->
+  <polyline points="360,482 360,395 450,395" class="wire"/>
+  <use href="#res-h" x="450" y="395"/>
+  <text x="475" y="384" text-anchor="middle" class="label">Rf: 27kΩ</text>
+  <polyline points="500,395 620,395 620,460" class="wire"/>
+
+  <!-- Output Line from U1 to R_iso -->
+  <line x1="555" y1="460" x2="660" y2="460" class="wire"/>
+  <circle cx="620" cy="460" r="3.5" class="dot"/>
+  <text x="588" y="450" text-anchor="middle" class="sublabel">±4.45V (9Vpp)</text>
+
+  <!-- R_iso (100Ω) -->
+  <use href="#res-h" x="660" y="460"/>
+  <text x="685" y="446" text-anchor="middle" class="label">R_iso: 100Ω</text>
+  <text x="685" y="482" text-anchor="middle" class="sublabel">(Capacitive stability)</text>
+
+  <!-- Node between R_iso, R_bleed, and Piezo -->
+  <line x1="710" y1="460" x2="860" y2="460" class="wire"/>
+  <circle cx="775" cy="460" r="3.5" class="dot"/>
+
+  <!-- R_bleed (10kΩ) to GND -->
+  <line x1="775" y1="460" x2="775" y2="485" class="wire"/>
+  <use href="#res-v" x="775" y="485"/>
+  <text x="762" y="515" text-anchor="end" class="label">R_bleed: 10kΩ</text>
+  <text x="762" y="529" text-anchor="end" class="sublabel">(Shock discharge)</text>
+  <use href="#gnd-symbol" x="775" y="535"/>
+
+  <!-- Piezo Buzzer Symbol -->
+  <g transform="translate(860, 420)">
+    <rect x="0" y="0" width="130" height="80" rx="8" class="comp"/>
+    <!-- Piezo internal symbol -->
+    <line x1="30" y1="22" x2="30" y2="58" class="wire"/>
+    <rect x="38" y="18" width="14" height="44" fill="#cbd5e0" stroke="#1a202c" stroke-width="2"/>
+    <line x1="60" y1="22" x2="60" y2="58" class="wire"/>
+    <line x1="0" y1="40" x2="30" y2="40" class="wire"/>
+    <line x1="60" y1="40" x2="130" y2="40" class="wire"/>
+    <text x="82" y="28" class="label">PIEZO</text>
+    <text x="82" y="64" class="sublabel">9 Vpp AC</text>
+  </g>
+
+  <!-- Piezo Return to GND -->
+  <polyline points="990,460 1035,460 1035,515" class="wire-gnd"/>
+  <use href="#gnd-symbol" x="1035" y="515"/>
+
+  <!-- ================= SECTION 3: KEY EQUATIONS & NOTES ================= -->
+  <rect x="510" y="75" width="580" height="230" class="box"/>
+  <text x="525" y="98" class="sec-title">3. Circuit Equations &amp; Operating Points</text>
+
+  <text x="525" y="125" class="label">Transfer Function:</text>
+  <text x="525" y="145" class="sublabel">V_out = (1 + Rf / (R1 || R2)) · V_DAC − (Rf / R2) · 3.3V</text>
+  <text x="525" y="163" class="sublabel">With R1 = R2 = 10kΩ (R_th = 5kΩ) and Rf = 27kΩ:   V_out = 6.4 · V_DAC − 8.91V</text>
+
+  <text x="525" y="192" class="label">DAC Input → Piezo Output Mapping:</text>
+  <text x="535" y="212" class="sublabel">• Idle / Mid-scale (V_DAC = 1.65V, Code 2048):   V_out = 0.00V  (Zero DC bias on piezo)</text>
+  <text x="535" y="230" class="sublabel">• Positive Peak    (V_DAC = 3.30V, Code 4095):   V_out = +4.45V</text>
+  <text x="535" y="248" class="sublabel">• Negative Trough  (V_DAC = 0.00V, Code 0):      V_out = −4.45V  (Total Swing = 8.9 Vpp)</text>
+
+  <text x="525" y="278" class="rail-pos">⚠ Isolation Check:</text>
+  <text x="640" y="278" class="sublabel">DC-DC converter MUST be galvanically isolated to tie +Vout to GND.</text>
+</svg>
